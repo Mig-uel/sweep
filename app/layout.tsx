@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
-import { Questrial } from 'next/font/google'
+import { Questrial, Geist } from 'next/font/google'
 import './globals.css'
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const questrial = Questrial({
   weight: ['400'],
@@ -19,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang='en'
-      className={`${questrial.variable} h-full antialiased`}
+      className={cn("h-full", "antialiased", questrial.variable, "font-sans", geist.variable)}
     >
       <body className='min-h-full flex flex-col'>
         <main className='flex flex-col flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6'>

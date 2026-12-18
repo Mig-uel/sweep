@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 export default function TitleWithBackButton({ title }: { title: string }) {
   const pathname = usePathname()
   const parentPath =
-    pathname.split('/').filter(Boolean).slice(0, -1).join('/') || '/'
+    '/' + pathname.split('/').filter(Boolean).slice(0, -1).join('/')
 
   return (
     <div className='flex items-center gap-3'>

@@ -11,7 +11,7 @@ import { Suspense } from 'react'
 
 export default function Home() {
   return (
-    <main className='flex flex-col flex-1 w-full max-w-6xl  items-center font-sans justify-between px-4 py-8 sm:px-6 lg:px-8'>
+    <div className='flex flex-col flex-1 items-center font-sans justify-between'>
       {/* Header Container */}
       <div className='flex flex-col items-center gap-4 sm:flex-row sm:gap-2 sm:items-center text-black self-start'>
         {/* Logo */}
@@ -32,7 +32,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className='flex flex-col items-center gap-6 text-center sm:items-start sm:text-left'>
+      <div className='flex flex-col items-center gap-6 text-center sm:items-start sm:text-left self-start'>
         <h1 className='max-w-sm text-3xl font-bold leading-10 tracking-tight text-black '>
           What would you like to do?
         </h1>
@@ -96,6 +96,6 @@ export default function Home() {
           </a>
         </div>
       </footer>
-    </main>
+    </div>
   )
 }

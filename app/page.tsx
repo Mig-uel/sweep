@@ -1,11 +1,5 @@
-import ActionButton from '@/components/ActionButton'
+import ActionsList from '@/components/ActionsList'
 import Year from '@/components/Year'
-import {
-  BriefcaseBusiness,
-  Video,
-  ShieldAlertIcon,
-  FileSpreadsheet,
-} from 'lucide-react'
 import Image from 'next/image'
 import { Suspense } from 'react'
 
@@ -32,47 +26,13 @@ export default function Home() {
         </div>
       </div>
 
-      <div className='flex flex-col items-center gap-6 text-center sm:items-start sm:text-left self-start'>
+      <div className='flex flex-col w-full items-center gap-6 text-center sm:items-start sm:text-left self-start'>
         <h1 className='max-w-sm text-3xl font-bold leading-10 tracking-tight text-black '>
           What would you like to do?
         </h1>
 
         {/* Actions */}
-        <div className='flex flex-col gap-4 text-base font-medium sm:flex-row'>
-          <div className='flex flex-col gap-4 sm:gap-4'>
-            <div className='flex flex-col gap-4 sm:flex-row'>
-              {/* Action Buttons */}
-              <ActionButton
-                icon={<BriefcaseBusiness />}
-                text='Cases'
-                height='h-32'
-                rounded='rounded-lg'
-                link='/cases'
-              />
-              <ActionButton
-                icon={<ShieldAlertIcon />}
-                text='Impounds'
-                height='h-32'
-                rounded='rounded-lg'
-                link='/impounds'
-              />
-              <ActionButton
-                icon={<Video />}
-                text='Cameras'
-                height='h-32'
-                rounded='rounded-lg'
-                link='/cameras'
-              />
-              <ActionButton
-                icon={<FileSpreadsheet />}
-                text='Reports'
-                height='h-32'
-                rounded='rounded-lg'
-                link='/reports'
-              />
-            </div>
-          </div>
-        </div>
+        <ActionsList />
       </div>
 
       <footer className='flex flex-col items-center justify-center w-full gap-4 py-8 mt-8 border-t sm:flex-row sm:justify-between'>

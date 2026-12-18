@@ -21,7 +21,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang='en'
       className={`${questrial.variable} h-full antialiased`}
     >
-      <body className='min-h-full flex flex-col items-center'>{children}</body>
+      <body className='min-h-full flex flex-col'>
+        <main className='flex flex-col flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6'>
+          {children}
+        </main>
+      </body>
     </html>
   )
 }

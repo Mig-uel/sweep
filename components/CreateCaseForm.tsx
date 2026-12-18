@@ -11,6 +11,12 @@ import {
 import { Textarea } from '@/components/ui/textarea'
 import { ImagePlus, Video } from 'lucide-react'
 
+const inputClass =
+  'focus-visible:border-emerald-600 focus-visible:ring-emerald-600/20 [&:not(:placeholder-shown)]:border-emerald-600/50 [&:not(:placeholder-shown)]:bg-emerald-50/20'
+
+const selectClass =
+  'w-full focus-visible:border-emerald-600 focus-visible:ring-emerald-600/20 [&:not([data-placeholder])]:border-emerald-600/50 [&:not([data-placeholder])]:bg-emerald-50/20'
+
 // TODO: Implement form submission logic and validation
 export default function CreateCaseForm() {
   return (
@@ -39,7 +45,7 @@ export default function CreateCaseForm() {
             <Select>
               <SelectTrigger
                 id='district'
-                className='w-full'
+                className={selectClass}
               >
                 <SelectValue placeholder='Select district' />
               </SelectTrigger>
@@ -56,7 +62,7 @@ export default function CreateCaseForm() {
             <Select>
               <SelectTrigger
                 id='camera'
-                className='w-full'
+                className={selectClass}
               >
                 <SelectValue placeholder='Select camera' />
               </SelectTrigger>
@@ -73,6 +79,7 @@ export default function CreateCaseForm() {
             <Input
               id='dump_date'
               type='date'
+              className='focus-visible:border-emerald-600 focus-visible:ring-emerald-600/20'
             />
           </div>
 
@@ -81,6 +88,7 @@ export default function CreateCaseForm() {
             <Input
               id='dump_time'
               type='time'
+              className='focus-visible:border-emerald-600 focus-visible:ring-emerald-600/20'
             />
           </div>
         </div>
@@ -90,6 +98,7 @@ export default function CreateCaseForm() {
           <Input
             id='location'
             placeholder='e.g., E 161st St & Grand Concourse'
+            className={inputClass}
           />
         </div>
       </section>
@@ -103,7 +112,7 @@ export default function CreateCaseForm() {
             <Input
               id='license_plate'
               placeholder='e.g., ABC-1234'
-              className='uppercase'
+              className={`uppercase ${inputClass}`}
             />
           </div>
 
@@ -112,7 +121,7 @@ export default function CreateCaseForm() {
             <Select>
               <SelectTrigger
                 id='plate_type'
-                className='w-full'
+                className={selectClass}
               >
                 <SelectValue placeholder='Select plate type' />
               </SelectTrigger>
@@ -142,6 +151,7 @@ export default function CreateCaseForm() {
               min='0'
               step='0.1'
               placeholder='e.g., 2.5'
+              className={inputClass}
             />
           </div>
 
@@ -151,6 +161,7 @@ export default function CreateCaseForm() {
               id='description'
               rows={3}
               placeholder='e.g., 12 black contractor bags containing construction debris...'
+              className={inputClass}
             />
           </div>
         </div>
@@ -165,6 +176,7 @@ export default function CreateCaseForm() {
             <Input
               id='council_member_name'
               placeholder='e.g., Jane Doe'
+              className={inputClass}
             />
           </div>
 
@@ -177,6 +189,7 @@ export default function CreateCaseForm() {
               type='number'
               min='1'
               placeholder='e.g., 17'
+              className={inputClass}
             />
           </div>
         </div>

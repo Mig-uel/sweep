@@ -61,7 +61,7 @@ export default function CreateCaseForm() {
           </div>
 
           <div className='space-y-2'>
-            <Label htmlFor='camera'>Camera Serial</Label>
+            <Label htmlFor='camera'>Camera</Label>
             <Select>
               <SelectTrigger
                 id='camera'

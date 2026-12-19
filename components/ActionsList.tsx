@@ -11,8 +11,8 @@ export default function ActionsList() {
     <div className='grid grid-cols-2 md:grid-cols-4 gap-4 w-full lg:grid-cols-5'>
       <Action
         icon={<BriefcaseBusiness />}
-        text='Cases'
-        href='/cases'
+        text='Incidents'
+        href='/incidents'
       />
       <Action
         icon={<ShieldAlertIcon />}

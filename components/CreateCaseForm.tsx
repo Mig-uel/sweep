@@ -9,7 +9,11 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { getDistricts } from '@/lib/supabase/db'
 import { ImagePlus, Video } from 'lucide-react'
+import { Suspense } from 'react'
+import AsyncSelectInput from './forms/AsyncSelectInput'
+import SelectSkeleton from './skeletons/SelectSkeleton'
 
 const inputClass =
   'focus-visible:border-emerald-600 focus-visible:ring-emerald-600/20 [&:not(:placeholder-shown)]:border-emerald-600/50 [&:not(:placeholder-shown)]:bg-emerald-50/20'
@@ -19,6 +23,10 @@ const selectClass =
 
 // TODO: Implement form submission logic and validation
 export default function CreateCaseForm() {
+  const districtsPromise = getDistricts().then((rows) =>
+    rows.map((i) => ({ value: i.id, label: i.id })),
+  )
+
   return (
     <form className='space-y-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm'>
       {/* Header */}
@@ -42,23 +50,18 @@ export default function CreateCaseForm() {
         <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
           <div className='space-y-2'>
             <Label htmlFor='district'>District</Label>
-            <Select>
-              <SelectTrigger
+            <Suspense fallback={<SelectSkeleton />}>
+              <AsyncSelectInput
                 id='district'
-                className={selectClass}
-              >
-                <SelectValue placeholder='Select district' />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value='BX01'>BX01 (Bronx)</SelectItem>
-                <SelectItem value='BK02'>BK02 (Brooklyn)</SelectItem>
-                <SelectItem value='QN05'>QN05 (Queens)</SelectItem>
-              </SelectContent>
-            </Select>
+                name='district'
+                placeholder='Select District'
+                optionsPromise={districtsPromise}
+              />
+            </Suspense>
           </div>
 
           <div className='space-y-2'>
-            <Label htmlFor='camera'>Camera Name</Label>
+            <Label htmlFor='camera'>Camera Serial</Label>
             <Select>
               <SelectTrigger
                 id='camera'

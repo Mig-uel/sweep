@@ -1,4 +1,4 @@
-import CaseList from '@/components/CaseList'
+import CaseList from '@/components/IncidentList'
 import CreateCaseForm from '@/components/CreateCaseForm'
 import TitleWithBackButton from '@/components/TitleWithBackButton'
 

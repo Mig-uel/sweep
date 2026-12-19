@@ -10,7 +10,7 @@ interface CaseProps {
 export default function Case({ id, district, date }: CaseProps) {
   return (
     <Link
-      href={`/cases/${id}`}
+      href={`/incidents/${id}`}
       className='group flex flex-col justify-between aspect-square w-full rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-emerald-600/40 hover:shadow-md'
     >
       <div className='flex flex-col items-start gap-2'>

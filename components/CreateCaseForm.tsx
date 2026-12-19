@@ -24,7 +24,7 @@ export default function CreateCaseForm() {
       {/* Header */}
       <div className='flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4'>
         <div>
-          <h2 className='text-lg font-semibold text-slate-900'>New Case</h2>
+          <h2 className='text-lg font-semibold text-slate-900'>New Incident</h2>
           <p className='text-xs text-slate-500'>
             Incident number will be auto-generated when submitted.
           </p>

@@ -23,13 +23,14 @@ export default function ImageGallery({ images, alt }: ImageGalleryProps) {
   const next = () => setIndex((i) => (i === images.length - 1 ? 0 : i + 1))
 
   return (
-    <div className='relative overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm mt-6'>
+    <div className='relative overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm'>
       <div className='relative aspect-video w-full'>
         <Image
           src={images[index]}
           alt={`${alt ?? 'Image'} ${index + 1} of ${images.length}`}
           fill
           className='object-contain'
+          loading='eager'
         />
       </div>
       {images.length > 1 && (

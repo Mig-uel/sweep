@@ -1,0 +1,779 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "1565cd1c-a59a-4eed-b7d7-fb094b994ac2",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "camera_logs"
+      ],
+      "writes": [
+        "s|tbl|public.camera_logs",
+        "n|tbl|public.camera_logs",
+        "e|tbl|public.camera_logs",
+        "n|rel|public.camera_logs",
+        "n|type|public.camera_logs",
+        "n|rel|public.camera_logs_pkey",
+        "n|rel|public.camera_logs_camera_id_log_date_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "cameras"
+      ],
+      "writes": [
+        "s|tbl|public.cameras",
+        "n|tbl|public.cameras",
+        "e|tbl|public.cameras",
+        "n|rel|public.cameras",
+        "n|type|public.cameras",
+        "n|rel|public.cameras_pkey",
+        "n|rel|public.cameras_name_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "districts"
+      ],
+      "writes": [
+        "s|tbl|public.districts",
+        "n|tbl|public.districts",
+        "e|tbl|public.districts",
+        "n|rel|public.districts",
+        "n|type|public.districts",
+        "n|rel|public.districts_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "profiles"
+      ],
+      "writes": [
+        "s|tbl|public.profiles",
+        "n|tbl|public.profiles",
+        "e|tbl|public.profiles",
+        "n|rel|public.profiles",
+        "n|type|public.profiles",
+        "n|rel|public.profiles_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "cameras"
+      ],
+      "writes": [
+        "s|fk|public.cameras.cameras_district_id_fkey",
+        "n|fk|public.cameras.cameras_district_id_fkey",
+        "e|fk|public.cameras.cameras_district_id_fkey",
+        "n|con|public.cameras.cameras_district_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.cameras",
+        "n|sch|public",
+        "n|tbl|public.districts",
+        "n|sch|public",
+        "n|col|public.cameras.district_id",
+        "n|col|public.districts.id",
+        "e|uniqueness|public.districts.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "camera_logs"
+      ],
+      "writes": [
+        "s|fk|public.camera_logs.camera_logs_camera_id_fkey",
+        "n|fk|public.camera_logs.camera_logs_camera_id_fkey",
+        "e|fk|public.camera_logs.camera_logs_camera_id_fkey",
+        "n|con|public.camera_logs.camera_logs_camera_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.camera_logs",
+        "n|sch|public",
+        "n|tbl|public.cameras",
+        "n|sch|public",
+        "n|col|public.camera_logs.camera_id",
+        "n|col|public.cameras.id",
+        "e|uniqueness|public.cameras.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "camera_logs"
+      ],
+      "writes": [
+        "s|fk|public.camera_logs.camera_logs_updated_by_fkey",
+        "n|fk|public.camera_logs.camera_logs_updated_by_fkey",
+        "e|fk|public.camera_logs.camera_logs_updated_by_fkey",
+        "n|con|public.camera_logs.camera_logs_updated_by_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.camera_logs",
+        "n|sch|public",
+        "n|tbl|public.profiles",
+        "n|sch|public",
+        "n|col|public.camera_logs.updated_by",
+        "n|col|public.profiles.id",
+        "e|uniqueness|public.profiles.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "profiles"
+      ],
+      "writes": [
+        "s|fk|public.profiles.profiles_id_fkey",
+        "n|fk|public.profiles.profiles_id_fkey",
+        "e|fk|public.profiles.profiles_id_fkey",
+        "n|con|public.profiles.profiles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.profiles",
+        "n|sch|public",
+        "n|tbl|auth.users",
+        "n|sch|auth",
+        "n|col|public.profiles.id",
+        "n|col|auth.users.id",
+        "e|uniqueness|auth.users.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "camera_logs"
+      ],
+      "writes": [
+        "s|pol|public.camera_logs.Authenticated users can access camera_logs",
+        "n|pol|public.camera_logs.Authenticated users can access camera_logs",
+        "e|pol|public.camera_logs.Authenticated users can access camera_logs"
+      ],
+      "reads": [
+        "n|tbl|public.camera_logs",
+        "n|sch|public",
+        "n|role|authenticated",
+        "e|rls|public.camera_logs"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "cameras"
+      ],
+      "writes": [
+        "s|pol|public.cameras.Authenticated users can access cameras",
+        "n|pol|public.cameras.Authenticated users can access cameras",
+        "e|pol|public.cameras.Authenticated users can access cameras"
+      ],
+      "reads": [
+        "n|tbl|public.cameras",
+        "n|sch|public",
+        "n|role|authenticated",
+        "e|rls|public.cameras"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "districts"
+      ],
+      "writes": [
+        "s|pol|public.districts.Authenticated users can access districts",
+        "n|pol|public.districts.Authenticated users can access districts",
+        "e|pol|public.districts.Authenticated users can access districts"
+      ],
+      "reads": [
+        "n|tbl|public.districts",
+        "n|sch|public",
+        "n|role|authenticated",
+        "e|rls|public.districts"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "profiles"
+      ],
+      "writes": [
+        "s|pol|public.profiles.Authenticated users can access profiles",
+        "n|pol|public.profiles.Authenticated users can access profiles",
+        "e|pol|public.profiles.Authenticated users can access profiles"
+      ],
+      "reads": [
+        "n|tbl|public.profiles",
+        "n|sch|public",
+        "n|role|authenticated",
+        "e|rls|public.profiles"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "camera_logs",
+      "isRlsEnabled": true,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "cameras",
+      "isRlsEnabled": true,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "districts",
+      "isRlsEnabled": true,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "profiles",
+      "isRlsEnabled": true,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "districts",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cameras",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "districts",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cameras",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "camera_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "name": "full_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "districts",
+      "name": "borough",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cameras",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "log_date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "name": "role",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'staff'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "districts",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cameras",
+      "name": "location",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "districts",
+      "name": "region",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cameras",
+      "name": "district_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cameras",
+      "name": "is_active",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cameras",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "updated_by",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "auth.uid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cameras",
+      "name": "cameras_district_id_fkey",
+      "nameExplicit": true,
+      "columns": [
+        "district_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "districts",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "CASCADE",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "camera_logs_camera_id_fkey",
+      "nameExplicit": true,
+      "columns": [
+        "camera_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "cameras",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "CASCADE",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "camera_logs_updated_by_fkey",
+      "nameExplicit": true,
+      "columns": [
+        "updated_by"
+      ],
+      "schemaTo": "public",
+      "tableTo": "profiles",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "name": "profiles_id_fkey",
+      "nameExplicit": true,
+      "columns": [
+        "id"
+      ],
+      "schemaTo": "auth",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "districts",
+      "name": "districts_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cameras",
+      "name": "cameras_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "camera_logs_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "name": "profiles_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cameras",
+      "name": "cameras_name_key",
+      "nameExplicit": true,
+      "columns": [
+        "name"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "camera_logs_camera_id_log_date_key",
+      "nameExplicit": true,
+      "columns": [
+        "camera_id",
+        "log_date"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "districts",
+      "name": "districts_id_check",
+      "value": "(((char_length(id) >= 4) AND (char_length(id) <= 5)) AND (id = upper(id)))",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "camera_logs_status_check",
+      "value": "(status = ANY (ARRAY['up'::text, 'down'::text]))",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "camera_logs",
+      "name": "Authenticated users can access camera_logs",
+      "as": "PERMISSIVE",
+      "for": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "using": "true",
+      "withCheck": "true",
+      "entityType": "policies"
+    },
+    {
+      "schema": "public",
+      "table": "cameras",
+      "name": "Authenticated users can access cameras",
+      "as": "PERMISSIVE",
+      "for": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "using": "true",
+      "withCheck": "true",
+      "entityType": "policies"
+    },
+    {
+      "schema": "public",
+      "table": "districts",
+      "name": "Authenticated users can access districts",
+      "as": "PERMISSIVE",
+      "for": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "using": "true",
+      "withCheck": "true",
+      "entityType": "policies"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "name": "Authenticated users can access profiles",
+      "as": "PERMISSIVE",
+      "for": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "using": "true",
+      "withCheck": "true",
+      "entityType": "policies"
+    }
+  ]
+}

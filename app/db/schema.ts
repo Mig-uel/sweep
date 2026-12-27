@@ -1,17 +1,16 @@
+import { sql } from 'drizzle-orm'
 import {
+  boolean,
+  check,
+  date,
+  foreignKey,
+  pgPolicy,
   pgTable,
   text,
-  uuid,
   timestamp,
-  date,
-  boolean,
-  foreignKey,
-  primaryKey,
   unique,
-  check,
-  pgPolicy,
+  uuid,
 } from 'drizzle-orm/pg-core'
-import { sql } from 'drizzle-orm'
 import { authUsers } from 'drizzle-orm/supabase'
 export { authUsers as usersInAuth }
 

@@ -13,3 +13,16 @@ export async function getDistricts(): Promise<District[]> {
 
   return data ?? []
 }
+
+export async function getCameraTypes() {
+  const supabase = createAdminClient()
+
+  const { data } = await supabase
+    .from('camera_types')
+    .select('id, name')
+    .order('id', {
+      ascending: true,
+    })
+
+  return data ?? []
+}

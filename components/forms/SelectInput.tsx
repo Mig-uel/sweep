@@ -4,6 +4,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  SelectLabel,
+  SelectGroup,
 } from '@/components/ui/select'
 import type { SelectOption } from '@/types'
 
@@ -15,6 +17,7 @@ interface SelectInputProps {
   value?: string
   onValueChange?: (value: string) => void
   disabled?: boolean
+  label?: string
 }
 
 const selectClass =
@@ -28,6 +31,7 @@ export default function SelectInput({
   value,
   onValueChange,
   disabled,
+  label,
 }: SelectInputProps) {
   return (
     <Select
@@ -43,14 +47,17 @@ export default function SelectInput({
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>
-        {options.map((option) => (
-          <SelectItem
-            key={option.value}
-            value={option.value}
-          >
-            {option.label}
-          </SelectItem>
-        ))}
+        <SelectGroup>
+          {label && <SelectLabel>{label}</SelectLabel>}
+          {options.map((option) => (
+            <SelectItem
+              key={option.value}
+              value={option.value}
+            >
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
       </SelectContent>
     </Select>
   )

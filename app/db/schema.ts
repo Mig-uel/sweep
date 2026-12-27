@@ -72,12 +72,20 @@ export const cameras = pgTable.withRLS(
     updatedAt: timestamp('updated_at', { withTimezone: true })
       .default(sql`now()`)
       .notNull(),
+    cameraTypeId: uuid('camera_type_id').notNull(),
   },
   (table) => [
     foreignKey({
       columns: [table.districtId],
       foreignColumns: [districts.id],
       name: 'cameras_district_id_fkey',
+    })
+      .onUpdate('cascade')
+      .onDelete('restrict'),
+    foreignKey({
+      columns: [table.cameraTypeId],
+      foreignColumns: [cameraTypes.id],
+      name: 'cameras_camera_type_id_fkey',
     })
       .onUpdate('cascade')
       .onDelete('restrict'),
@@ -132,6 +140,25 @@ export const profiles = pgTable.withRLS(
     }).onDelete('cascade'),
 
     pgPolicy('Authenticated users can access profiles', {
+      to: ['authenticated'],
+      using: sql`true`,
+      withCheck: sql`true`,
+    }),
+  ],
+)
+
+export const cameraTypes = pgTable.withRLS(
+  'camera_types',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    name: text().notNull().unique(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .default(sql`now()`)
+      .notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+  },
+  (table) => [
+    pgPolicy('Authenticated users can access camera_types', {
       to: ['authenticated'],
       using: sql`true`,
       withCheck: sql`true`,

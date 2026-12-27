@@ -1,7 +1,7 @@
 import CreateCaseForm from "@/components/CreateCaseForm";
 import CaseList from "@/components/IncidentList";
 import TitleWithBackButton from "@/components/TitleWithBackButton";
-import AddCameraModal from "./AddCameraModel";
+import AddCameraModal from "./AddCameraModal";
 import { getDistricts } from "@/lib/supabase/db";
 import { Suspense } from "react";
 
